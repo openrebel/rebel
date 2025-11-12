@@ -1,9 +1,3 @@
-module github.com/veniware/OpenRevolt
+module rebel
 
-go 1.16
-
-require (
-	github.com/andybalholm/brotli v1.0.3
-	github.com/gorilla/websocket v1.4.2
-	golang.org/x/net v0.0.0-20210908191846-a5e095526f91
-)
+go 1.25.3

@@ -19,4 +19,8 @@
 *.crt
 *.key
 
-!.buildcount
+*.syso
+
+/.vs
+
+./built
