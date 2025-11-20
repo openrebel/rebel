@@ -22,5 +22,4 @@
 *.syso
 
 /.vs
-
-./built
+/build

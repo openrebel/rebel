@@ -3,11 +3,10 @@ set -e
 
 name="rebel"
 
-if [[ -f "RELEASE" ]]; then
-    version="$(<RELEASE)"
+if [[ -f "../RELEASE" ]]; then
+    version="$(<../RELEASE)"
     version="$(echo "$version" | tr -d '[:space:]')"  # trim whitespace/newlines
 else
-    echo "RELEASE file not found. Using default version 0.0"
     version="0.0"
 fi
 
@@ -39,7 +38,7 @@ if $isPublish; then
     "darwin arm64 macos-arm64"
     )
 else
-    pairs=("linux amd64 linux")
+    pairs=("linux amd64 linux-x64")
 fi
 
 for entry in "${pairs[@]}"; do
@@ -54,6 +53,6 @@ for entry in "${pairs[@]}"; do
 done
 
 if $isRun; then
-    exePath="${buildDir}/${name}-linux-amd64"
+    exePath="${buildDir}/${name}-linux-x64"
     "$exePath"
 fi

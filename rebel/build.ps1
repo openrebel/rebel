@@ -6,7 +6,6 @@ $releaseFile = "..\RELEASE"
 if (Test-Path $releaseFile) {
     $version = (Get-Content $releaseFile -Raw).Trim()
 } else {
-    Write-Host "RELEASE file not found. Using default version 0.0.0.0"
     $version = "0.0"
 }
 
@@ -36,7 +35,6 @@ if (!(Test-Path "..\build")) {
 }
 
 if ($isPublish) {
-
     # windres --target=pe-x86-64 resource.rc -O coff -o resource_windows_amd64.syso
     # windres --target=pe-i386 resource.rc -O coff -o resource_windows_386.syso
 
@@ -59,7 +57,7 @@ if ($isPublish) {
     }
 }
 else {
-    $exePath = "..\build\$($name)-win-amd64.exe"
+    $exePath = "..\build\$($name)-win-x64.exe"
     $Env:GOOS   = "windows"
     $Env:GOARCH = "amd64"
 
